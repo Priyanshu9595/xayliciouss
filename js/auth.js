@@ -35,6 +35,13 @@ async function postAuthToDatabase(endpoint, payload) {
   });
 
   const data = await response.json().catch(() => ({}));
+  
+  // If the server returns a 404 HTML page (like on GitHub Pages) or fails
+  // without a proper JSON message, throw an error to trigger the local fallback.
+  if (!response.ok && !data.message) {
+    throw new Error('Database request failed');
+  }
+
   return { ok: response.ok && data.success !== false, data };
 }
 
