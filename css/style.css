@@ -3510,7 +3510,7 @@ code {
 }
 
 .reviews-track .review-card {
-  flex: 0 0 min(88vw, 370px);
+  flex: 0 0 min(70vw, 296px);
   scroll-snap-align: start;
 }
 
